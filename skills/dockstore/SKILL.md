@@ -28,6 +28,10 @@ These mirror the TRS API and are useful for enumerating or filtering by registry
 - `get_tool_descriptor_by_path`: fetch the primary descriptor (omit `relative_path`) or any listed file. Note `version_id` here is the bare version name (e.g. `master`), unlike `get_version`.
 - `get_trs_info`: which Dockstore instance the server targets and its TRS version. `local_only: true` checks the server is up without calling Dockstore.
 
+### Comparing across registries
+
+Because these tools follow the standard GA4GH TRS shape, they are also useful when working with several registries that support TRS (e.g. Dockstore alongside another TRS implementation, or two Dockstore instances such as production and staging). Fetching the same fields (`list_tools` filters, `get_tool`, `get_tool_version`, descriptor files) from each lets you compare tools, versions, descriptor types, checker status and file contents field-by-field. Use `get_trs_info` on each server first to confirm which registry and TRS version you are talking to, and remember that ids and `version_id` conventions may differ between registries.
+
 ## Tips
 
 - Prefer `search_entries` -> `get_entry` -> `get_version` -> `get_file` for most tasks.
@@ -36,4 +40,4 @@ These mirror the TRS API and are useful for enumerating or filtering by registry
 - When recommending a workflow, cite its TRS id, chosen version, language, and a link: `https://dockstore.org/workflows/<path>` (for `#workflow/github.com/org/repo/name` use `github.com/org/repo/name`).
 - Pin recommendations to a specific version rather than a moving branch where possible, and say so if only branches exist.
 - The server is read-only: it cannot register, publish or modify entries. For that, point the user to the Dockstore website or CLI.
-- To test against the QA instance, use `https://qa.dockstore.org/mcp` instead of the production URL in `.mcp.json`. Check with `get_trs_info` which instance you are on.
+- The skill works the same against any Dockstore instance. Production is `https://dockstore.org/mcp`; for testing use `https://staging.dockstore.org/mcp` or `https://qa.dockstore.org/mcp` instead of the production URL in `.mcp.json`. Check with `get_trs_info` which instance you are on. Staging and QA data differ from production, so entries found there may not exist on dockstore.org.
