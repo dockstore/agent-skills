@@ -18,7 +18,7 @@ Dockstore is a registry of bioinformatics tools and workflows, served through th
 
 An **entry** is a registered tool, workflow, service or notebook. Entries are mostly workflows; GitHub App tools are described the same way, while legacy tools are tied to a Docker image. Each entry has one or more **versions**. For workflows and GitHub App tools a version corresponds to a Git branch or tag, so a monorepo can yield 1000+ versions. For legacy tools a version corresponds to a Docker image tag instead. Each version holds **source files**: the primary descriptor (its `descriptor_path`), imported or secondary descriptors, test parameter files, and for tools a Dockerfile. Use `get_version` to list a version's files and `get_file` to read one.
 
-Dockstore reads source files from source control rather than being the original store. Most entries come from GitHub, where the Dockstore GitHub App is notified of pushes, branches and releases, reads the repository's `.dockstore.yml` (each workflow in it is a separate entry) and creates or updates versions automatically. Without the app, a version only changes when the owner clicks Refresh in Dockstore or calls the API. Legacy registrations can also read from Bitbucket or GitLab. **Hosted** entries have no repository: their files are stored in Dockstore itself. What you see is therefore a snapshot as of the last sync, which may lag the repository. Do not assume a branch version matches the repository head.
+Dockstore reads source files from source control rather than being the original store. Most entries come from GitHub, where the Dockstore GitHub App is notified of pushes, branches and releases, reads the repository's `.dockstore.yml` (each workflow in it is a separate entry) and creates or updates versions automatically. Without the app, a version typically only changes when the owner clicks Refresh in Dockstore or calls the API. Legacy registrations can also read from Bitbucket or GitLab. **Hosted** entries have no repository: their files are stored in Dockstore itself. What you see is therefore a snapshot as of the last sync, which may lag the repository. Do not assume a branch version matches the repository head.
 
 ## Query syntax
 
@@ -48,12 +48,12 @@ Most users should use production Dockstore (`https://dockstore.org/mcp`, the plu
 | Staging | `https://staging.dockstore.org/mcp` |
 | QA | `https://qa.dockstore.org/mcp` |
 
-If several Dockstore servers are connected, default to production unless the user names another instance, and confirm which one you are on with `get_trs_info`. Staging and QA data differ from production, so entries found there may not exist on dockstore.org (do not link to dockstore.org for them).
+If several Dockstore servers are connected, default to production unless the user names another instance, and confirm which one you are on with `get_trs_info`. Staging and QA data differ from production, so entries found there may not exist on dockstore.org (do not link to dockstore.org for them; use the instance's own host).
 
 ## Tips
 
 - Large READMEs and files are truncated (`description_limit`, `content_limit`); pass `null` only when you need the whole thing.
 - Run `get_entry` and `get_version`/`get_file` calls in parallel when independent.
-- When recommending a workflow, cite its TRS id, chosen version, language, and a link: `https://dockstore.org/workflows/<path>` (for `#workflow/github.com/org/repo/name` use `github.com/org/repo/name`).
+- When recommending a workflow, cite its TRS id, chosen version, language, and a link: `https://dockstore.org/workflows/<path>` (for `#workflow/github.com/org/repo/name` use `github.com/org/repo/name`). On staging or QA use that instance's host (`https://staging.dockstore.org/...`, `https://qa.dockstore.org/...`) instead.
 - Pin recommendations to a specific version rather than a moving branch where possible, and say so if only branches exist.
 - The server is read-only: it cannot register, publish or modify entries. For that, point the user to the Dockstore website or CLI.
